@@ -5,206 +5,285 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dear Stranger</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:radial-gradient(ellipse at top,#55566c,#243c32 65%,#14251e);
+ color:#f8e8ce;
+ min-height:100vh;
 }
-
-body {
-  margin: 0;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #e6e9dc, #f8eee3);
-  color: #344b3b;
-  min-height: 100vh;
+section{
+ max-width:1000px;
+ margin:auto;
+ padding:35px 20px;
+ text-align:center;
 }
-
-header {
-  text-align: center;
-  padding: 65px 20px 35px;
+h1{font-size:clamp(48px,8vw,85px);font-weight:normal;margin:20px 0}
+h2{font-weight:normal}
+p{line-height:1.6}
+button{
+ font:inherit;
+ color:#f8e8ce;
+ background:#465c45;
+ border:1px solid #c4a776;
+ padding:13px 22px;
+ border-radius:12px;
+ cursor:pointer;
+ transition:.2s;
 }
-
-h1 {
-  font-size: clamp(42px, 8vw, 70px);
-  font-weight: normal;
-  margin: 15px 0;
+button:hover{background:#657958;transform:translateY(-2px)}
+button:focus-visible{outline:3px solid gold}
+.hidden{display:none!important}
+#welcome{padding-top:18vh}
+.eyebrow{letter-spacing:4px;font-size:12px}
+.panel{
+ background:#182c25dd;
+ border:1px solid #b49a6b;
+ border-radius:24px;
+ padding:25px;
 }
-
-.subtitle {
-  font-style: italic;
-  color: #657761;
-  line-height: 1.6;
+.creator{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+ align-items:center;
 }
-
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+label{display:block;margin:15px 0 6px;text-align:left}
+input,select{
+ width:100%;
+ padding:12px;
+ background:#fff4df;
+ color:#344b3b;
+ border:1px solid #b49a6b;
+ border-radius:8px;
+ font:inherit;
 }
-
-.village {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
-  max-width: 1000px;
-  margin: auto;
-  padding: 25px;
+.avatar{width:100%;max-width:280px}
+.village{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
 }
-
-.place {
-  background: #fffaf0;
-  border: 1px solid #c5cbb6;
-  border-radius: 90px 90px 18px 18px;
-  padding: 35px 20px;
-  text-align: center;
-  cursor: pointer;
-  color: inherit;
-  font-family: inherit;
-  box-shadow: 0 8px 25px #344b3b12;
-  transition: transform .3s, background .3s;
+.place{min-height:145px}
+.symbol{display:block;font-size:38px;margin-bottom:10px}
+dialog{
+ background:#fff4df;
+ color:#344b3b;
+ border:2px solid #b49a6b;
+ border-radius:20px;
+ padding:30px;
+ width:min(90%,440px);
+ text-align:center;
 }
-
-.place:hover {
-  transform: translateY(-7px);
-  background: #f4e4dc;
+dialog::backdrop{background:#0009}
+@media(max-width:600px){
+ .creator{grid-template-columns:1fr}
 }
-
-.symbol {
-  font-size: 55px;
-  display: block;
-}
-
-.place h2 {
-  font-size: 23px;
-  font-weight: normal;
-}
-
-.place p {
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 35px;
-  font-style: italic;
-}
-
-dialog {
-  width: min(90%, 450px);
-  border: 1px solid #b8c3ab;
-  border-radius: 24px;
-  padding: 35px;
-  background: #fffaf0;
-  color: #344b3b;
-  text-align: center;
-}
-
-dialog::backdrop {
-  background: #233c3280;
-}
-
-.close {
-  background: #526d51;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 25px;
-  cursor: pointer;
-}
-
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="eyebrow">A little world of connection</div>
-  <h1>Dear Stranger</h1>
-  <p class="subtitle">
-    Somewhere in the world, a friendship is waiting to bloom.
-  </p>
-  <p>✧ Welcome to your village ✧</p>
-</header>
+<section id="welcome">
+ <p class="eyebrow">A little world of connection</p>
+ <h1>Dear Stranger</h1>
+ <p>Somewhere in the world, a friendship is waiting to bloom.</p>
+ <p>✧ ✦ ✧</p>
+ <button onclick="show('character')">Begin Your Story</button>
+ <p><small>A magical friendship world for adults.</small></p>
+</section>
 
-<main class="village">
+<section id="character" class="hidden">
+ <p class="eyebrow">Chapter One</p>
+ <h2>Create Your Character</h2>
+ <p>Every beautiful story begins with you.</p>
+ <div class="creator panel">
 
-<button class="place" onclick="visit('My Cottage', 'A cozy little home that belongs entirely to you.')">
-  <span class="symbol">🏡</span>
-  <h2>My Cottage</h2>
-  <p>Create a little world of your own.</p>
-</button>
+ <div>
+ <svg class="avatar" viewBox="0 0 240 340" aria-label="Your character preview">
+ <ellipse cx="120" cy="320" rx="70" ry="12" fill="#000" opacity=".2"/>
+ <path id="backHair" d="M55 100 Q45 15 120 18 Q195 15 185 100 L192 220 Q120 255 48 220Z" fill="#593a28"/>
+ <g id="skinParts" fill="#e9b995">
+ <rect x="92" y="256" width="22" height="54" rx="10"/>
+ <rect x="126" y="256" width="22" height="54" rx="10"/>
+ <rect x="108" y="144" width="24" height="30" rx="8"/>
+ <rect x="65" y="173" width="23" height="75" rx="11" transform="rotate(15 76 173)"/>
+ <rect x="152" y="173" width="23" height="75" rx="11" transform="rotate(-15 163 173)"/>
+ <ellipse cx="120" cy="95" rx="62" ry="67"/>
+ </g>
+ <path id="dress" d="M89 165 Q120 178 151 165 L158 210 L185 275 Q120 300 55 275 L82 210Z" fill="#879c78"/>
+ <path d="M82 211 Q120 220 158 211" fill="none" stroke="#e4c79a" stroke-width="6"/>
+ <ellipse cx="95" cy="102" rx="13" ry="17" fill="#fff9ef"/>
+ <ellipse cx="145" cy="102" rx="13" ry="17" fill="#fff9ef"/>
+ <g id="eyes" fill="#594536">
+ <ellipse cx="96" cy="104" rx="9" ry="13"/>
+ <ellipse cx="144" cy="104" rx="9" ry="13"/>
+ </g>
+ <g fill="white">
+ <circle cx="93" cy="99" r="3"/>
+ <circle cx="141" cy="99" r="3"/>
+ </g>
+ <path d="M112 133 Q120 140 128 133" fill="none" stroke="#a85e5e" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#d67f82" opacity=".35">
+ <ellipse cx="78" cy="124" rx="10" ry="5"/>
+ <ellipse cx="162" cy="124" rx="10" ry="5"/>
+ </g>
+ <path id="frontHair" d="M58 91 Q40 20 120 20 Q190 20 182 90 Q150 78 130 46 Q105 82 58 91Z" fill="#593a28"/>
+ <g fill="#4b382d">
+ <rect x="84" y="303" width="33" height="15" rx="7"/>
+ <rect x="123" y="303" width="33" height="15" rx="7"/>
+ </g>
+ </svg>
+ </div>
 
-<button class="place" onclick="visit('The Post Office', 'Every beautiful friendship begins with a letter.')">
-  <span class="symbol">💌</span>
-  <h2>The Post Office</h2>
-  <p>Send and discover meaningful letters.</p>
-</button>
+ <div>
+ <label for="nickname">Your character name</label>
+ <input id="nickname" maxlength="30" placeholder="Choose a nickname">
 
-<button class="place" onclick="visit('Friendship Garden', 'Watch your garden bloom as your friendships grow.')">
-  <span class="symbol">🌷</span>
-  <h2>Friendship Garden</h2>
-  <p>Grow something beautiful together.</p>
-</button>
+ <label for="skin">Skin tone</label>
+ <select id="skin" onchange="updateAvatar()">
+ <option value="#f4d4bd">Porcelain</option>
+ <option value="#e9b995" selected>Warm beige</option>
+ <option value="#c78e63">Golden</option>
+ <option value="#99613f">Brown</option>
+ <option value="#633d2d">Deep brown</option>
+ </select>
 
-<button class="place" onclick="visit('Traveling Library', 'A collection of stories written by women around the world.')">
-  <span class="symbol">📚</span>
-  <h2>Traveling Library</h2>
-  <p>Become part of someone else's story.</p>
-</button>
+ <label for="hair">Hair color</label>
+ <select id="hair" onchange="updateAvatar()">
+ <option value="#593a28">Chocolate brown</option>
+ <option value="#241f20">Black</option>
+ <option value="#d6b477">Golden blonde</option>
+ <option value="#ad5032">Copper red</option>
+ <option value="#9a77b4">Lavender</option>
+ </select>
 
-<button class="place" onclick="visit('Midnight Mailbox', 'A little kindness can brighten someone else's darkest night.')">
-  <span class="symbol">🌙</span>
-  <h2>Midnight Mailbox</h2>
-  <p>Leave a little kindness for a stranger.</p>
-</button>
+ <label for="style">Hairstyle</label>
+ <select id="style" onchange="updateAvatar()">
+ <option value="long">Long hair</option>
+ <option value="bob">Short bob</option>
+ <option value="curly">Curly hair</option>
+ </select>
 
-<button class="place" onclick="visit('The Wishing Tree', 'A place to hold your hopes, wishes and dreams.')">
-  <span class="symbol">🌳</span>
-  <h2>The Wishing Tree</h2>
-  <p>Share your dreams with the world.</p>
-</button>
+ <label for="eyeColor">Eye color</label>
+ <select id="eyeColor" onchange="updateAvatar()">
+ <option value="#594536">Brown</option>
+ <option value="#527f9e">Blue</option>
+ <option value="#71864e">Green</option>
+ <option value="#a48c58">Hazel</option>
+ </select>
 
-<button class="place" onclick="visit('Time Capsule', 'Save a little piece of today for tomorrow.')">
-  <span class="symbol">🗝️</span>
-  <h2>Time Capsule</h2>
-  <p>Write a letter to the future.</p>
-</button>
+ <label for="outfit">Outfit</label>
+ <select id="outfit" onchange="updateAvatar()">
+ <option value="#879c78">Woodland sage</option>
+ <option value="#c58e9b">Romantic rose</option>
+ <option value="#39313f">Gothic romance</option>
+ <option value="#8275a8">Celestial lavender</option>
+ <option value="#ba8751">Autumn gold</option>
+ </select>
 
-<button class="place" onclick="visit('Friendship Quests', 'Discover creative adventures to share with your pen pal.')">
-  <span class="symbol">🦋</span>
-  <h2>Friendship Quests</h2>
-  <p>Make memories across the miles.</p>
-</button>
+ <br><br>
+ <button onclick="enterVillage()">Enter the Village</button>
+ </div>
+ </div>
+</section>
 
-<button class="place" onclick="visit('The World Beyond', 'New magical worlds are waiting to be discovered.')">
-  <span class="symbol">✨</span>
-  <h2>The World Beyond</h2>
-  <p>Discover new places and possibilities.</p>
-</button>
-
-</main>
-
-<footer>
-  Made for connection, not comparison. ♡
-</footer>
+<section id="villageScreen" class="hidden">
+ <p class="eyebrow">Your little world</p>
+ <h1>Dear Stranger</h1>
+ <h2 id="greeting"></h2>
+ <p>✿ 0 Petals</p>
+ <button onclick="show('character')">Edit My Character</button>
+ <br><br>
+ <div class="village" id="destinations"></div>
+ <p>Made for connection, not comparison. ♡</p>
+</section>
 
 <dialog id="destination">
-  <h2 id="placeName"></h2>
-  <p id="placeDescription"></p>
-  <p><em>This destination is still being built.</em></p>
-  <button class="close" onclick="document.getElementById('destination').close()">
-    Return to village
-  </button>
+ <h2 id="placeName"></h2>
+ <p id="placeDescription"></p>
+ <p><em>This destination is still being built.</em></p>
+ <button onclick="document.getElementById('destination').close()">Return to Village</button>
 </dialog>
 
 <script>
-function visit(name, description) {
-  document.getElementById('placeName').textContent = name;
-  document.getElementById('placeDescription').textContent = description;
-  document.getElementById('destination').showModal();
-}
-</script>
+const $=id=>document.getElementById(id);
 
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+ $(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+function updateAvatar(){
+ $('skinParts').setAttribute('fill',$('skin').value);
+ $('backHair').setAttribute('fill',$('hair').value);
+ $('frontHair').setAttribute('fill',$('hair').value);
+ $('eyes').setAttribute('fill',$('eyeColor').value);
+ $('dress').setAttribute('fill',$('outfit').value);
+
+ const styles={
+ long:'M55 100 Q45 15 120 18 Q195 15 185 100 L192 220 Q120 255 48 220Z',
+ bob:'M55 100 Q45 15 120 18 Q195 15 185 100 L188 150 Q120 175 52 150Z',
+ curly:'M55 95 C25 80 35 40 65 38 C65 0 110 0 120 18 C150 -5 185 10 182 42 C220 50 210 100 190 110 C220 140 205 175 190 175 C210 210 170 240 145 220 C120 250 90 245 75 220 C35 235 25 195 48 175 C10 150 30 110 55 95Z'
+ };
+ $('backHair').setAttribute('d',styles[$('style').value]);
+}
+
+const places=[
+ ['🏡','My Cottage','Create a little home of your own.'],
+ ['💌','The Post Office','Every friendship begins with a letter.'],
+ ['🌷','Friendship Garden','Grow something beautiful together.'],
+ ['📚','Traveling Library','Become part of someone else’s story.'],
+ ['🌙','Midnight Mailbox','Leave a little kindness for a stranger.'],
+ ['🌳','The Wishing Tree','Share your hopes and dreams.'],
+ ['🗝️','Time Capsule','Write a letter to the future.'],
+ ['🦋','Friendship Quests','Make memories across the miles.'],
+ ['✨','The World Beyond','Discover magical new places.']
+];
+
+places.forEach(([icon,name,description])=>{
+ const button=document.createElement('button');
+ button.className='place';
+ const symbol=document.createElement('span');
+ symbol.className='symbol';
+ symbol.textContent=icon;
+ button.append(symbol,document.createTextNode(name));
+ button.onclick=()=>{
+ $('placeName').textContent=name;
+ $('placeDescription').textContent=description;
+ $('destination').showModal();
+ };
+ $('destinations').append(button);
+});
+
+const fields=['nickname','skin','hair','style','eyeColor','outfit'];
+
+function enterVillage(){
+ const name=$('nickname').value.trim();
+ if(!name){
+ alert('Please choose a character name.');
+ return;
+ }
+ const profile={};
+ fields.forEach(id=>profile[id]=$(id).value);
+ try{
+ localStorage.setItem('dearStrangerCharacter',JSON.stringify(profile));
+ }catch(e){}
+ $('greeting').textContent='Welcome home, '+name+' ♡';
+ show('villageScreen');
+}
+
+try{
+ const saved=JSON.parse(localStorage.getItem('dearStrangerCharacter'));
+ if(saved){
+ fields.forEach(id=>{
+ if(saved[id])$(id).value=saved[id];
+ });
+ updateAvatar();
+ }
+}catch(e){}
+</script>
 </body>
 </html>
