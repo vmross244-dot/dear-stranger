@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Stranger | Character Creator</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #53634c, #18271f);
+  color: #f5e8ce;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  text-align: center;
+}
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  margin-bottom: 8px;
+  letter-spacing: 3px;
+}
+.subtitle {
+  color: #c8cbb5;
+}
+.creator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px;
+}
+.stage {
+  position: relative;
+  width: min(400px, 90vw);
+  aspect-ratio: 2 / 3;
+  background: radial-gradient(ellipse, #9b9e7355, transparent);
+  border: 1px solid #bca77a;
+  border-radius: 180px 180px 20px 20px;
+  overflow: hidden;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.panel {
+  background: #17251ed9;
+  border: 1px solid #bca77a;
+  border-radius: 20px;
+  padding: 25px;
+  width: min(320px, 90vw);
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #354b3b;
+  color: #f5e8ce;
+  border: 1px solid #a99870;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+button:hover, button.active {
+  background: #bca77a;
+  color: #18271f;
+}
+#status {
+  font-size: 14px;
+  color: #d9c8a4;
+}
+</style>
+</head>
+<body>
+
+<h1>Dear Stranger</h1>
+<p class="subtitle">✧ Create your enchanted self ✧</p>
+
+<div class="creator">
+
+  <div class="stage">
+    <img id="body"
+    src="Dear Stranger Character 11V2 (2).png"
+    alt="Base character">
+
+    <img id="hair" alt="" hidden>
+  </div>
+
+  <div class="panel">
+    <h2>Hairstyles</h2>
+    <p>Choose your magical look.</p>
+
+    <button onclick="changeHair(0)">No Hair</button>
+    <button onclick="changeHair(1)">Hairstyle 1</button>
+    <button onclick="changeHair(2)">Hairstyle 2</button>
+    <button onclick="changeHair(3)">Hairstyle 3</button>
+    <button onclick="changeHair(4)">Hairstyle 4</button>
+
+    <p id="status">Choose a hairstyle to begin.</p>
+  </div>
+
+</div>
+
+<script>
+const hairstyles = [
+  "",
+  "Dear Stranger Character 11V2 (1).png",
+  "Dear Stranger Character 11V2 (4).png",
+  "Dear Stranger Character 11V2.png",
+  "Dear Stranger Character V2 (3).png"
+];
+
+function changeHair(index) {
+  const hair = document.getElementById("hair");
+  const status = document.getElementById("status");
+
+  document.querySelectorAll("button").forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+  });
+
+  if (index === 0) {
+    hair.hidden = true;
+    status.textContent = "No hair selected";
+  } else {
+    hair.hidden = true;
+    hair.onload = function() {
+      hair.hidden = false;
+      status.textContent = "Hairstyle " + index + " selected";
+    };
+    hair.onerror = function() {
+      status.textContent = "Image could not load.";
+    };
+    hair.src = hairstyles[index];
+  }
+}
+</script>
+
+</body>
+</html>
