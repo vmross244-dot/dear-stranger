@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Stranger</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #e6e9dc, #f8eee3);
+  color: #344b3b;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 70px);
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #657761;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.village {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+}
+
+.place {
+  background: #fffaf0;
+  border: 1px solid #c5cbb6;
+  border-radius: 90px 90px 18px 18px;
+  padding: 35px 20px;
+  text-align: center;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  box-shadow: 0 8px 25px #344b3b12;
+  transition: transform .3s, background .3s;
+}
+
+.place:hover {
+  transform: translateY(-7px);
+  background: #f4e4dc;
+}
+
+.symbol {
+  font-size: 55px;
+  display: block;
+}
+
+.place h2 {
+  font-size: 23px;
+  font-weight: normal;
+}
+
+.place p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  font-style: italic;
+}
+
+dialog {
+  width: min(90%, 450px);
+  border: 1px solid #b8c3ab;
+  border-radius: 24px;
+  padding: 35px;
+  background: #fffaf0;
+  color: #344b3b;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: #233c3280;
+}
+
+.close {
+  background: #526d51;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">A little world of connection</div>
+  <h1>Dear Stranger</h1>
+  <p class="subtitle">
+    Somewhere in the world, a friendship is waiting to bloom.
+  </p>
+  <p>✧ Welcome to your village ✧</p>
+</header>
+
+<main class="village">
+
+<button class="place" onclick="visit('My Cottage', 'A cozy little home that belongs entirely to you.')">
+  <span class="symbol">🏡</span>
+  <h2>My Cottage</h2>
+  <p>Create a little world of your own.</p>
+</button>
+
+<button class="place" onclick="visit('The Post Office', 'Every beautiful friendship begins with a letter.')">
+  <span class="symbol">💌</span>
+  <h2>The Post Office</h2>
+  <p>Send and discover meaningful letters.</p>
+</button>
+
+<button class="place" onclick="visit('Friendship Garden', 'Watch your garden bloom as your friendships grow.')">
+  <span class="symbol">🌷</span>
+  <h2>Friendship Garden</h2>
+  <p>Grow something beautiful together.</p>
+</button>
+
+<button class="place" onclick="visit('Traveling Library', 'A collection of stories written by women around the world.')">
+  <span class="symbol">📚</span>
+  <h2>Traveling Library</h2>
+  <p>Become part of someone else's story.</p>
+</button>
+
+<button class="place" onclick="visit('Midnight Mailbox', 'A little kindness can brighten someone else's darkest night.')">
+  <span class="symbol">🌙</span>
+  <h2>Midnight Mailbox</h2>
+  <p>Leave a little kindness for a stranger.</p>
+</button>
+
+<button class="place" onclick="visit('The Wishing Tree', 'A place to hold your hopes, wishes and dreams.')">
+  <span class="symbol">🌳</span>
+  <h2>The Wishing Tree</h2>
+  <p>Share your dreams with the world.</p>
+</button>
+
+<button class="place" onclick="visit('Time Capsule', 'Save a little piece of today for tomorrow.')">
+  <span class="symbol">🗝️</span>
+  <h2>Time Capsule</h2>
+  <p>Write a letter to the future.</p>
+</button>
+
+<button class="place" onclick="visit('Friendship Quests', 'Discover creative adventures to share with your pen pal.')">
+  <span class="symbol">🦋</span>
+  <h2>Friendship Quests</h2>
+  <p>Make memories across the miles.</p>
+</button>
+
+<button class="place" onclick="visit('The World Beyond', 'New magical worlds are waiting to be discovered.')">
+  <span class="symbol">✨</span>
+  <h2>The World Beyond</h2>
+  <p>Discover new places and possibilities.</p>
+</button>
+
+</main>
+
+<footer>
+  Made for connection, not comparison. ♡
+</footer>
+
+<dialog id="destination">
+  <h2 id="placeName"></h2>
+  <p id="placeDescription"></p>
+  <p><em>This destination is still being built.</em></p>
+  <button class="close" onclick="document.getElementById('destination').close()">
+    Return to village
+  </button>
+</dialog>
+
+<script>
+function visit(name, description) {
+  document.getElementById('placeName').textContent = name;
+  document.getElementById('placeDescription').textContent = description;
+  document.getElementById('destination').showModal();
+}
+</script>
+
+</body>
+</html>
