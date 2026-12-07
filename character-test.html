@@ -10,241 +10,502 @@
 * {
   box-sizing: border-box;
 }
+
+:root {
+  --gold: #bca77a;
+  --cream: #f5e8ce;
+  --green: #18271f;
+}
+
 body {
   margin: 0;
   background: radial-gradient(ellipse at top, #53634c, #18271f);
-  color: #f5e8ce;
+  color: var(--cream);
   font-family: Georgia, serif;
-  min-height: 100vh;
   text-align: center;
 }
-h1 {
-  font-size: 38px;
-  font-weight: normal;
-  margin-bottom: 8px;
-  letter-spacing: 3px;
-}
-.subtitle {
-  color: #c8cbb5;
-}
-.creator {
+
+.app {
+  height: 100vh;
+  height: 100dvh;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  padding: 20px;
-}
-.stage {
-  position: relative;
-  width: min(400px, 90vw);
-  aspect-ratio: 2 / 3;
-  background: radial-gradient(ellipse, #9b9e7355, transparent);
-  border: 1px solid #bca77a;
-  border-radius: 180px 180px 20px 20px;
+  flex-direction: column;
   overflow: hidden;
 }
-.stage img {
+
+header {
+  padding: 12px;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin: 4px 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #d9c8a4;
+  margin: 5px 0;
+}
+
+.back {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.creator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.preview {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(430px, 48vw);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #9b9e7355, transparent);
+  border: 1px solid var(--gold);
+  border-radius: 180px 180px 18px 18px;
+}
+
+.character {
+  position: absolute;
+  inset: 0;
+  transition: transform .25s ease;
+  transform-origin: 50% 22%;
+}
+
+.character.closeup {
+  transform: scale(2.7);
+}
+
+.character img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-#hair {
-  transition: filter 0.25s ease;
+
+[hidden] {
+  display: none !important;
 }
-.panel {
-  background: #17251ed9;
-  border: 1px solid #bca77a;
+
+.zoom {
+  display: flex;
+  gap: 8px;
+}
+
+button, select {
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.zoom button {
+  background: #354b3b;
+  color: var(--cream);
+  border: 1px solid var(--gold);
   border-radius: 20px;
-  padding: 25px;
-  width: min(360px, 90vw);
+  padding: 8px 16px;
 }
-.style-button {
-  display: block;
+
+.zoom button.active {
+  background: var(--gold);
+  color: var(--green);
+}
+
+.panel {
+  background: #17251ee8;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 22px;
+  width: min(380px, 45vw);
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--gold);
+  margin: 8px 0 14px;
+}
+
+select {
   width: 100%;
   padding: 12px;
-  margin: 8px 0;
-  background: #354b3b;
-  color: #f5e8ce;
-  border: 1px solid #a99870;
+  border: 1px solid var(--gold);
   border-radius: 10px;
-  cursor: pointer;
-  font-family: Georgia, serif;
+  background: #354b3b;
+  color: var(--cream);
   font-size: 16px;
 }
-.style-button:hover,
-.style-button.active {
-  background: #bca77a;
-  color: #18271f;
-}
+
 .divider {
   border: 0;
   border-top: 1px solid #a99870;
-  margin: 24px 0;
+  margin: 20px 0;
 }
+
 .palette {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px 6px;
+  gap: 12px 5px;
 }
+
 .color-option {
   background: transparent;
   border: 0;
-  color: #f5e8ce;
-  cursor: pointer;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  padding: 0;
+  color: var(--cream);
+  font-size: 10px;
+  padding: 4px 0;
 }
+
 .swatch {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
-  border: 1px solid #bca77a;
-  margin: 0 auto 6px;
-  transition: transform 0.2s;
+  border: 1px solid var(--gold);
+  margin: 0 auto 5px;
 }
-.color-option:hover .swatch {
-  transform: scale(1.12);
-}
+
 .color-option.active .swatch {
-  outline: 2px solid #f5e8ce;
+  outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
+
 #status, #color-status {
-  font-size: 13px;
+  font-size: 12px;
   color: #d9c8a4;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 6px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+
+  .creator {
+    flex-direction: column;
+    gap: 8px;
+    padding: 6px 12px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .preview {
+    width: 100%;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .stage {
+    width: min(100%, 330px);
+  }
+
+  .panel {
+    width: 100%;
+    max-height: 43%;
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border-radius: 16px;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin: 3px 0 8px;
+  }
+
+  select {
+    padding: 9px;
+  }
+
+  .divider {
+    margin: 10px 0;
+  }
+
+  .palette {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 7px 2px;
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 0;
+  }
+
+  .color-name {
+    display: none;
+  }
+
+  .color-option {
+    min-height: 40px;
+  }
+
+  .zoom button {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<h1>Dear Stranger</h1>
-<p class="subtitle">✧ Create your enchanted self ✧</p>
+<header>
+  <a class="back" href="index.html">← Return Home</a>
+  <h1>☾ Dear Stranger ☽</h1>
+  <p class="subtitle">✧ Create your enchanted self ✧</p>
+</header>
 
-<div class="creator">
+<main class="creator">
 
-  <div class="stage">
-    <img id="body"
-    src="Dear Stranger Character 11V2 (2).png"
-    alt="Base character">
+  <section class="preview">
+    <div class="stage">
+      <div class="character" id="character">
 
-    <img id="hair" alt="" hidden>
-  </div>
+        <img id="body"
+        src="Dear Stranger Character 11V2 (2).png"
+        alt="Your character">
 
-  <div class="panel">
-    <h2>Hairstyles</h2>
-    <p>Choose your magical look.</p>
+        <img id="hair" alt="" hidden>
 
-    <button class="style-button active"
-    onclick="changeHair(0)">No Hair</button>
+      </div>
+    </div>
 
-    <button class="style-button"
-    onclick="changeHair(1)">Hairstyle 1</button>
+    <div class="zoom">
+      <button id="full" class="active"
+      onclick="setZoom(false)">Full Body</button>
 
-    <button class="style-button"
-    onclick="changeHair(2)">Hairstyle 2</button>
+      <button id="face"
+      onclick="setZoom(true)">Close Up</button>
+    </div>
+  </section>
 
-    <button class="style-button"
-    onclick="changeHair(3)">Hairstyle 3</button>
+  <section class="panel">
 
-    <button class="style-button"
-    onclick="changeHair(4)">Hairstyle 4</button>
+    <h2>✧ Hairstyle ✧</h2>
 
-    <p id="status">Choose a hairstyle to begin.</p>
+    <select id="hairstyles"
+    aria-label="Choose hairstyle"
+    onchange="changeHair(this.value)">
+    </select>
+
+    <p id="status" aria-live="polite"></p>
 
     <hr class="divider">
 
     <h2>✧ Hair Color ✧</h2>
-    <p>Discover your enchanted shade.</p>
 
     <div class="palette" id="palette"></div>
 
     <p id="color-status">Color: Original</p>
-  </div>
 
+  </section>
+
+</main>
 </div>
 
 <script>
 
 const hairstyles = [
-  "",
-  "Dear Stranger Character 11V2 (1).png",
-  "Dear Stranger Character 11V2 (4).png",
-  "Dear Stranger Character 11V2.png",
-  "Dear Stranger Character V2 (3).png"
+  ["No Hair", ""],
+
+  ["Original Hairstyle 1",
+  "Dear Stranger Character 11V2 (1).png"],
+
+  ["Original Hairstyle 2",
+  "Dear Stranger Character 11V2 (4).png"],
+
+  ["Original Hairstyle 3",
+  "Dear Stranger Character 11V2.png"],
+
+  ["Original Hairstyle 4",
+  "Dear Stranger Character V2 (3).png"],
+
+  ["Rapunzel Waves",
+  "Hair_06_Rapunzel_Waves.png"],
+
+  ["Silken Cascade",
+  "Hair_07_Silken_Cascade.png"],
+
+  ["Endless Braids",
+  "Hair_08_Endless_Braids.png"],
+
+  ["Enchanted Side Braid",
+  "Hair_09_Enchanted_Side_Braid.png"],
+
+  ["Half-Up Waves",
+  "Hair_10_Half_Up_Waves.png"],
+
+  ["Soft Bob",
+  "Hair_11_Soft_Bob.png"],
+
+  ["Long Bob",
+  "Hair_12_Long_Bob.png"],
+
+  ["Braided Crown",
+  "Hair_13_Braided_Crown.png"],
+
+  ["Fishtail Side Braid",
+  "air_14_Fishtail_Side.png"],
+
+  ["Half-Up Twist",
+  "Hair_15_Half_Up_Twist.png"],
+
+  ["Double Braids",
+  "Hair_16_Double_Braids.png"],
+
+  ["Side Ponytail",
+  "Hair_17_Side_Ponytail.png"],
+
+  ["Space Buns",
+  "Hair_18_Space_Buns.png"],
+
+  ["Bubble Ponytail",
+  "Hair_19_Bubble_Ponytail.png"],
+
+  ["Natural Twists",
+  "Hair_20_Natural_Twists.png"],
+
+  ["Micro Box Braids",
+  "Hair_21_Micro_Box_Braids.png"],
+
+  ["Natural Curly Puff",
+  "Hair_22_Natural_Curly_Puf.png"],
+
+  ["Witchy Waves",
+  "Hair_23_Witchy_Waves.png"],
+
+  ["Midnight Fringe",
+  "Hair_24_V_Bangs.png"],
+
+  ["Choppy Pixie",
+  "Hair_25_Choppy_Pixie.png"],
+
+  ["Wolf Cut",
+  "Hair_26_Wolf_Cut.png"],
+
+  ["Fairy Shag",
+  "Hair_28_Fairy_Shag.png"],
+
+  ["Gothic Undercut",
+  "Hair_29_Gothic_Undercut.png"],
+
+  ["Midnight Undercut",
+  "Hair_30_Soft_Undercut.png"],
+
+  ["Buzz Cut",
+  "Hair_31_Buzz_Cut.png"]
 ];
 
 const colors = [
   ["Original", "#805137", "none"],
-  ["Black", "#211b20", "grayscale(1) brightness(0.35)"],
-  ["Chocolate", "#503427", "sepia(0.5) brightness(0.7)"],
-  ["Chestnut", "#78482e", "sepia(0.6) saturate(1.4)"],
+  ["Black", "#211b20", "grayscale(1) brightness(.35)"],
+  ["Chocolate", "#503427", "sepia(.5) brightness(.7)"],
+  ["Chestnut", "#78482e", "sepia(.6) saturate(1.4)"],
   ["Copper", "#b65d32", "sepia(1) saturate(3) hue-rotate(345deg)"],
-  ["Auburn", "#863d30", "sepia(1) saturate(2.5) hue-rotate(325deg) brightness(0.8)"],
+  ["Auburn", "#863d30", "sepia(1) saturate(2.5) hue-rotate(325deg) brightness(.8)"],
   ["Blonde", "#c9a15d", "sepia(1) saturate(1.4) brightness(1.65)"],
-  ["Platinum", "#e9ddc5", "grayscale(1) sepia(0.2) brightness(2.2)"],
+  ["Platinum", "#e9ddc5", "grayscale(1) sepia(.2) brightness(2.2)"],
   ["Silver", "#bfc1c9", "grayscale(1) brightness(1.6)"],
   ["White", "#f5f1e9", "grayscale(1) brightness(2.8)"],
   ["Rose Pink", "#c58eaa", "sepia(1) saturate(2) hue-rotate(280deg) brightness(1.5)"],
   ["Lavender", "#a58cc5", "sepia(1) saturate(2) hue-rotate(220deg) brightness(1.5)"],
-  ["Forest Green", "#496b50", "sepia(1) saturate(2) hue-rotate(70deg) brightness(0.9)"],
-  ["Midnight Blue", "#344669", "sepia(1) saturate(3) hue-rotate(170deg) brightness(0.8)"],
-  ["Burgundy", "#722d48", "sepia(1) saturate(3) hue-rotate(290deg) brightness(0.75)"],
+  ["Forest Green", "#496b50", "sepia(1) saturate(2) hue-rotate(70deg) brightness(.9)"],
+  ["Midnight Blue", "#344669", "sepia(1) saturate(3) hue-rotate(170deg) brightness(.8)"],
+  ["Burgundy", "#722d48", "sepia(1) saturate(3) hue-rotate(290deg) brightness(.75)"],
   ["Teal", "#387c80", "sepia(1) saturate(2) hue-rotate(125deg) brightness(1.1)"]
 ];
 
 let selectedHair = 0;
 let selectedColor = 0;
+let requestNumber = 0;
+
+const dropdown = document.getElementById("hairstyles");
+const hair = document.getElementById("hair");
+const status = document.getElementById("status");
+
+hairstyles.forEach((style, index) => {
+  const option = document.createElement("option");
+  option.value = index;
+  option.textContent = style[0];
+  dropdown.appendChild(option);
+});
 
 function changeHair(index) {
-  selectedHair = index;
-
-  const hair = document.getElementById("hair");
-  const status = document.getElementById("status");
-
-  document.querySelectorAll(".style-button")
-  .forEach((button, i) => {
-    button.classList.toggle("active", i === index);
-  });
-
-  if (index === 0) {
-    hair.hidden = true;
-    hair.onload = null;
-    status.textContent = "No hair selected";
-    return;
-  }
+  selectedHair = Number(index);
+  const currentRequest = ++requestNumber;
+  const style = hairstyles[selectedHair];
 
   hair.hidden = true;
 
-  hair.onload = function() {
-    if (selectedHair === index) {
-      hair.hidden = false;
-      status.textContent =
-      "Hairstyle " + index + " selected";
-    }
+  if (!style[1]) {
+    hair.removeAttribute("src");
+    status.textContent = "No Hair";
+    return;
+  }
+
+  status.textContent = "Loading...";
+
+  const image = new Image();
+
+  image.onload = () => {
+    if (currentRequest !== requestNumber) return;
+
+    hair.src = image.src;
+    hair.style.filter = colors[selectedColor][2];
+    hair.hidden = false;
+    status.textContent = style[0];
   };
 
-  hair.onerror = function() {
-    status.textContent = "Image could not load.";
+  image.onerror = () => {
+    if (currentRequest !== requestNumber) return;
+    status.textContent = "Unable to load " + style[0];
   };
 
-  hair.src = hairstyles[index];
-  hair.style.filter = colors[selectedColor][2];
+  image.src = style[1];
 }
 
 function changeColor(index) {
   selectedColor = index;
 
-  document.getElementById("hair").style.filter =
-  colors[index][2];
+  hair.style.filter = colors[index][2];
 
   document.getElementById("color-status").textContent =
-  "Color: " + colors[index][0];
+    "Color: " + colors[index][0];
 
   document.querySelectorAll(".color-option")
   .forEach((button, i) => {
@@ -257,25 +518,41 @@ const palette = document.getElementById("palette");
 
 colors.forEach((color, index) => {
   const button = document.createElement("button");
+
   button.className = "color-option";
   button.title = color[0];
-  button.setAttribute("aria-pressed", index === 0);
+  button.setAttribute("aria-label", color[0]);
 
   const swatch = document.createElement("span");
   swatch.className = "swatch";
   swatch.style.backgroundColor = color[1];
 
+  const label = document.createElement("span");
+  label.className = "color-name";
+  label.textContent = color[0];
+
   button.appendChild(swatch);
-  button.appendChild(document.createTextNode(color[0]));
+  button.appendChild(label);
 
   button.onclick = () => changeColor(index);
 
   palette.appendChild(button);
 });
 
+function setZoom(closeup) {
+  document.getElementById("character")
+  .classList.toggle("closeup", closeup);
+
+  document.getElementById("full")
+  .classList.toggle("active", !closeup);
+
+  document.getElementById("face")
+  .classList.toggle("active", closeup);
+}
+
 changeColor(0);
+changeHair(0);
 
 </script>
-
 </body>
 </html>
