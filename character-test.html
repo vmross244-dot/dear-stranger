@@ -195,7 +195,7 @@ select {
   outline-offset: 3px;
 }
 
-#status, #color-status {
+#status, #color-status, #body-status {
   font-size: 12px;
   color: #d9c8a4;
   margin: 8px 0 0;
@@ -323,7 +323,18 @@ select {
 
   <section class="panel">
 
-    <h2>✧ Hairstyle ✧</h2>
+    <h2>✧ Body Type ✧</h2>
+<select id="body-types" aria-label="Choose body type" onchange="changeBody(this.value)">
+<option value="Dear Stranger Character 11V2 (2).png" selected>Hourglass</option>
+<option value="Body_01_Slender.png">Slender</option>
+<option value="Body_02_Athletic.png">Athletic</option>
+<option value="Body_04_Pear.png">Pear</option>
+<option value="Body_05_Soft_Curvy.png">Soft Curvy</option>
+<option value="Body_06_Plus_Size.png">Plus Size</option>
+</select>
+<p id="body-status" aria-live="polite"></p>
+<hr class="divider">
+<h2>✧ Hairstyle ✧</h2>
 
     <select id="hairstyles"
     aria-label="Choose hairstyle"
@@ -878,6 +889,26 @@ function setTone(index, hex) {
   filter.firstElementChild.setAttribute("values", rows.join(" ") + " 0 0 0 1 0");
 }
 colors.forEach((c,i) => { if(i) setTone(i,c[1]); });
+let bodyRequest = 0;
+let currentBody = "Dear Stranger Character 11V2 (2).png";
+function changeBody(file) {
+  const token = ++bodyRequest;
+  const image = new Image();
+  const message = document.getElementById("body-status");
+  message.textContent = "Loading body...";
+  image.onload = () => {
+    if (token !== bodyRequest) return;
+    document.getElementById("body").src = image.src;
+    currentBody = file;
+    message.textContent = "";
+  };
+  image.onerror = () => {
+    if (token !== bodyRequest) return;
+    document.getElementById("body-types").value = currentBody;
+    message.textContent = "Unable to load body. Check filename in GitHub.";
+  };
+  image.src = file;
+}
 let selectedHair = 0;
 let selectedColor = 0;
 let requestNumber = 0;
