@@ -285,6 +285,7 @@ select {
 .custom-color { display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; margin-top:8px; }
 .custom-color input { width:32px; height:25px; padding:0; border:1px solid var(--gold); background:transparent; cursor:pointer; }
 @media(max-width:700px) { .color-option { flex-basis:42px; } .palette { gap:4px; } }
+.color-option:disabled {opacity:.35;cursor:not-allowed;}
 </style>
 </head>
 
@@ -307,6 +308,7 @@ select {
         src="Dear Stranger Character 11V2 (2).png"
         alt="Your character">
 
+        <img id="skin-layer" alt="" hidden>
         <img id="hair" alt="" hidden>
 
       </div>
@@ -334,7 +336,13 @@ select {
 </select>
 <p id="body-status" aria-live="polite"></p>
 <hr class="divider">
-<h2>✧ Hairstyle ✧</h2>
+<h2>✧ Skin Color ✧</h2>
+<div class="palette-wrap">
+<button type="button" class="palette-arrow" aria-label="Previous skin colors" onclick="document.getElementById('skin-palette').scrollBy({left:-220,behavior:'smooth'})">‹</button>
+<div class="palette" id="skin-palette"></div>
+<button type="button" class="palette-arrow" aria-label="Next skin colors" onclick="document.getElementById('skin-palette').scrollBy({left:220,behavior:'smooth'})">›</button>
+</div><p id="skin-status" aria-live="polite" style="font-size:12px;color:#d9c8a4"></p>
+<hr class="divider"><h2>✧ Hairstyle ✧</h2>
 
     <select id="hairstyles"
     aria-label="Choose hairstyle"
@@ -900,6 +908,7 @@ function changeBody(file) {
     if (token !== bodyRequest) return;
     document.getElementById("body").src = image.src;
     currentBody = file;
+    updateSkin();
     message.textContent = "";
   };
   image.onerror = () => {
@@ -966,7 +975,7 @@ function changeColor(index) {
   document.getElementById("color-status").textContent =
     "Color: " + colors[index][0];
 
-  document.querySelectorAll(".color-option")
+  document.querySelectorAll("#palette .color-option")
   .forEach((button, i) => {
     button.classList.toggle("active", i === index);
     button.setAttribute("aria-pressed", i === index);
@@ -1017,8 +1026,35 @@ function setZoom(closeup) {
   .classList.toggle("active", closeup);
 }
 
+const skinColors = ["#FCE8DC","#F5D9C6","#F1C9AF","#E9BDA3","#E7B697","#DFA786","#D69A75","#CB8E68","#C58A60","#B97D55","#AD704B","#A66B48","#99603F","#8C5538","#80503B","#754532","#6D402F","#62392B","#573126","#4C2C23","#43251F","#39201B","#301B18","#261614"];
+const skinMasks = {"Dear Stranger Character 11V2 (2).png":"Skin_Mask_03_Hourglass.png"};
+const skinLayer = document.getElementById("skin-layer");
+const skinStatus = document.getElementById("skin-status");
+const skinPalette = document.getElementById("skin-palette");
+let skinChoice = -1, skinRequest = 0;
+function updateSkin(){
+ const token=++skinRequest;
+ skinLayer.hidden=true;
+ const file=skinMasks[currentBody];
+ skinPalette.querySelectorAll('button').forEach((b,i)=>{b.disabled=!file && i!==0;b.classList.toggle('active',i===skinChoice+1);b.setAttribute('aria-pressed',String(i===skinChoice+1));});
+ if(!file){skinStatus.textContent='Skin colors coming soon for this body.';return;}
+ if(skinChoice<0){skinStatus.textContent='Skin: Original';return;}
+ const hex=skinColors[skinChoice];
+ const filterId='skin-tone';
+ let filter=document.getElementById(filterId);
+ if(!filter){filter=document.createElementNS(ns,'filter');filter.id=filterId;filter.setAttribute('color-interpolation-filters','sRGB');const matrix=document.createElementNS(ns,'feColorMatrix');matrix.setAttribute('type','matrix');filter.appendChild(matrix);document.getElementById('hair-filters').appendChild(filter);}
+ const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+ const rows=rgb.map(c=>{const slope=Math.min(0.85,0.15+c*0.75);return [slope*.2126,slope*.7152,slope*.0722,0,c-slope*.64].join(' ');});
+ filter.firstElementChild.setAttribute('values',rows.join(' ')+' 0 0 0 1 0');
+ const image=new Image();skinStatus.textContent='Loading skin color...';
+ image.onload=()=>{if(token!==skinRequest)return;skinLayer.src=image.src;skinLayer.style.filter='url(#skin-tone)';skinLayer.hidden=false;skinStatus.textContent='Skin tone '+(skinChoice+1);};
+ image.onerror=()=>{if(token===skinRequest)skinStatus.textContent='Unable to load skin mask. Check filename in GitHub.';};
+ image.src=file;
+}
+['#e6a06c',...skinColors].forEach((hex,i)=>{const b=document.createElement('button');b.type='button';b.className='color-option';const name=i===0?'Original':'Tone '+i;b.title=name;b.setAttribute('aria-label',name);const sw=document.createElement('span');sw.className='swatch';sw.style.backgroundColor=hex;const label=document.createElement('span');label.className='color-name';label.textContent=name;b.append(sw,label);b.onclick=()=>{skinChoice=i-1;updateSkin();};skinPalette.appendChild(b);});
 changeColor(0);
 changeHair(0);
+updateSkin();
 
 </script>
 </body>
